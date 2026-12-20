@@ -1,0 +1,181 @@
+.artwork {
+  position: absolute;
+  top: -6%;
+  right: -14%;
+  bottom: -8%;
+  left: -10%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.canvas {
+  position: absolute;
+  width: 118%;
+  height: 108%;
+  top: -2%;
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.sparkle {
+  position: absolute;
+  opacity: 0.92;
+}
+
+.sparkleGoldLarge {
+  top: 6%;
+  right: 8%;
+  width: 38px;
+  height: 38px;
+  color: #e8c66d;
+  filter: drop-shadow(0 0 6px rgba(245, 217, 145, 0.55));
+}
+
+.sparkleGoldMid {
+  bottom: 26%;
+  left: 14%;
+  width: 32px;
+  height: 32px;
+  color: #f5d991;
+  filter: drop-shadow(0 0 5px rgba(232, 198, 109, 0.45));
+}
+
+.sparkleGoldLower {
+  bottom: 8%;
+  right: 12%;
+  width: 28px;
+  height: 28px;
+  color: #e8c66d;
+  opacity: 0.88;
+  filter: drop-shadow(0 0 4px rgba(245, 217, 145, 0.4));
+}
+
+.sparkleLavUpper {
+  top: 11%;
+  right: 18%;
+  width: 22px;
+  height: 22px;
+  color: #cbb0ec;
+  opacity: 0.85;
+}
+
+.sparkleLavLower {
+  bottom: 11%;
+  right: 22%;
+  width: 20px;
+  height: 20px;
+  color: #dcc7f2;
+  opacity: 0.8;
+}
+
+.lavCircle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(203, 176, 236, 0.42);
+  border: 1px solid rgba(220, 199, 242, 0.35);
+}
+
+.lavCircleA {
+  top: 18%;
+  right: 11%;
+  width: 22px;
+  height: 22px;
+}
+
+.lavCircleB {
+  bottom: 22%;
+  left: 10%;
+  width: 18px;
+  height: 18px;
+  background: rgba(221, 201, 243, 0.38);
+}
+
+.lavCircleC {
+  bottom: 14%;
+  right: 6%;
+  width: 12px;
+  height: 12px;
+}
+
+.lavCircleD {
+  top: 34%;
+  right: 4%;
+  width: 10px;
+  height: 10px;
+  opacity: 0.7;
+}
+
+.goldDot {
+  position: absolute;
+  border-radius: 50%;
+  background: #e8c66d;
+}
+
+.goldDotA {
+  top: 14%;
+  right: 22%;
+  width: 7px;
+  height: 7px;
+  opacity: 0.75;
+}
+
+.goldDotB {
+  bottom: 20%;
+  left: 18%;
+  width: 6px;
+  height: 6px;
+  opacity: 0.65;
+}
+
+.goldDotC {
+  bottom: 10%;
+  right: 28%;
+  width: 5px;
+  height: 5px;
+  opacity: 0.6;
+}
+
+@media (max-width: 1024px) {
+  .artwork {
+    right: -10%;
+    left: -8%;
+  }
+
+  .sparkleGoldLarge {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sparkleGoldMid {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .artwork {
+    top: -4%;
+    right: -8%;
+    bottom: -4%;
+    left: -6%;
+  }
+
+  .canvas {
+    width: 112%;
+    height: 105%;
+  }
+
+  .sparkleGoldLarge {
+    width: 28px;
+    height: 28px;
+    right: 6%;
+  }
+
+  .sparkleGoldMid {
+    width: 22px;
+    height: 22px;
+    left: 10%;
+  }
+}

@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import Container from '../../../ui/Container/Container'
 import SectionBand from '../../SectionBand/SectionBand'
-import { heeboMarketing } from '../../marketing-font'
 import { homepageMetrics } from '../../../../../lib/content/homepage'
 import styles from './MetricsBand.module.scss'
 
@@ -133,7 +132,7 @@ export default function MetricsBand({
   )
 
   if (isPanel) {
-    return <div className={`${styles.panelOuter} ${heeboMarketing.className}`}>{body}</div>
+    return <div className={styles.panelOuter}>{body}</div>
   }
 
   return (

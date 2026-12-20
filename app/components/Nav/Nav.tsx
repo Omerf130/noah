@@ -6,7 +6,6 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { marketingNavLinks, type PublicAuthNavItem } from '../../../lib/navigation/auth-nav'
 import { headerContactCta } from '../../../lib/content/homepage'
-import { heeboMarketing } from '../marketing/marketing-font'
 import { HeroIconPhone } from '../Hero/HeroIcons'
 import styles from './Nav.module.scss'
 
@@ -50,11 +49,7 @@ export default function Nav({ authItems }: NavProps) {
 
   return (
     <header
-      className={[
-        styles.navWrapper,
-        heeboMarketing.className,
-        isScrolled ? styles.scrolled : '',
-      ]
+      className={[styles.navWrapper, isScrolled ? styles.scrolled : '']
         .filter(Boolean)
         .join(' ')}
     >

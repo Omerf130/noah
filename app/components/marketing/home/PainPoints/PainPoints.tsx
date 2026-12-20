@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import Container from '../../../ui/Container/Container'
 import Icon from '../../Icon/Icon'
-import { heeboMarketing } from '../../marketing-font'
 import { homepagePainPoints } from '../../../../../lib/content/homepage'
 import styles from './PainPoints.module.scss'
 
@@ -126,7 +125,7 @@ function AudiencePainPoints({ title, items }: AudiencePainPointsProps) {
 function HomepagePainPoints({ content = homepagePainPoints }: HomepagePainPointsProps) {
   return (
     <section
-      className={`${styles.section} ${heeboMarketing.className}`}
+      className={styles.section}
       aria-labelledby="pain-points-title"
     >
       <Container>

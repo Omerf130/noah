@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import Container from '../../../ui/Container/Container'
-import { heeboMarketing } from '../../marketing-font'
 import {
   HeroIconGraduation,
   HeroIconHeart,
@@ -43,7 +42,7 @@ function CtaArrowIcon() {
 export default function ServicesShowcase() {
   return (
     <section
-      className={`${styles.wrapper} ${heeboMarketing.className}`}
+      className={styles.wrapper}
       id="services"
       aria-labelledby="services-title"
     >

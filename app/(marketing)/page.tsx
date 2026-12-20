@@ -38,8 +38,8 @@ export default function Home() {
       <MetricsBand />
       <PainPoints />
       <ServicesShowcase />
-      <ProofSection />
       <MeetNoa />
+      <ProofSection />
       <Testimonials />
       <ConversionBand
         title={homepageConsultation.title}

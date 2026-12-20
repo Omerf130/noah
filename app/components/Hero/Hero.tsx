@@ -4,7 +4,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
 import Container from '../ui/Container/Container'
-import { heeboMarketing } from '../marketing/marketing-font'
 import {
   homepageHero,
   homepageHeroServiceHighlights,
@@ -49,7 +48,7 @@ export default function Hero() {
         }
 
   return (
-    <section className={`${styles.hero} ${heeboMarketing.className}`} aria-labelledby="hero-title">
+    <section className={styles.hero} aria-labelledby="hero-title">
       <HeroBackground />
       <Container className={styles.container}>
         <div className={styles.grid}>
