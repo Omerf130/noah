@@ -53,6 +53,43 @@
   margin: 0;
 }
 
+.formCompact {
+  @include respond-to(xl) {
+    gap: 14px;
+
+    label {
+      text-align: right;
+    }
+
+    input,
+    select,
+    textarea {
+      min-height: 46px;
+      font-size: 16px;
+      padding: 10px 12px;
+    }
+
+    textarea {
+      min-height: 96px;
+    }
+
+    .selectGroup select {
+      min-height: 48px;
+    }
+
+    .submitBtn {
+      width: 100%;
+      justify-self: stretch;
+      min-height: 50px;
+      box-shadow: 0 6px 18px rgba(80, 8, 137, 0.22);
+
+      &:hover {
+        box-shadow: 0 8px 22px rgba(80, 8, 137, 0.26);
+      }
+    }
+  }
+}
+
 @include respond-to(xl) {
   .form,
   .formShell {

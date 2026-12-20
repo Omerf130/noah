@@ -68,10 +68,10 @@ export const headerContactCta = {
 }
 
 export const homepageMetrics = [
-  { value: 10, prefix: '+', label: 'סטודנטים שליוויתי' },
+  { value: 20, prefix: '+', label: 'סטודנטים שליוויתי' },
   { displayValue: '1:1', label: 'התאמה אישית לדרך שלך' },
   { value: 99, suffix: '%', label: 'אחוזי הצלחה' },
-  { value: 50, prefix: '+', label: 'שעות הדרכה' },
+  { value: 100, prefix: '+', label: 'שעות הדרכה' },
 ] as const
 
 export const homepagePainPoints = {
@@ -192,8 +192,41 @@ export const homepageAboutNoa = {
   buttonHref: '/about',
 }
 
+export const homepageTestimonialSlides = [
+  {
+    id: 'testimonial-1',
+    src: '/pics/1.jpeg',
+    width: 707,
+    height: 485,
+    alt: 'צילום מסך של הודעת המלצה מסטודנט',
+  },
+  {
+    id: 'testimonial-2',
+    src: '/pics/2.jpeg',
+    width: 707,
+    height: 630,
+    alt: 'צילום מסך של הודעות המלצה מסטודנט',
+  },
+  {
+    id: 'testimonial-3',
+    src: '/pics/3.jpeg',
+    width: 707,
+    height: 645,
+    alt: 'צילום מסך של הודעת המלצה וציון מבחן',
+  },
+  {
+    id: 'testimonial-4',
+    src: '/pics/4.jpeg',
+    width: 707,
+    height: 805,
+    alt: 'צילום מסך של הודעת תודה מסטודנט',
+  },
+] as const
+
 export const homepageTestimonials = {
   title: 'מה הסטודנטים שלי אומרים?',
+  subtitle: 'מילים והצלחות שמרגשות אותי כל פעם מחדש',
+  slides: homepageTestimonialSlides,
 }
 
 export const homepageConsultation = {

@@ -3,12 +3,25 @@ type IconProps = {
   size?: number
 }
 
+const ctaIconStroke = {
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
+}
+
 export function HeroIconBook({ className, size = 20 }: IconProps) {
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 7v14" {...ctaIconStroke} />
       <path
-        fill="currentColor"
-        d="M6 4a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v17a1 1 0 0 1-1 1H7a3 3 0 0 0-3 3V4zm2 0v14h8V3H8zm11 2h1a2 2 0 0 1 2 2v14a1 1 0 0 1-1 1h-1V6z"
+        d="M3.5 5.5A2.5 2.5 0 0 1 6 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3V5.5z"
+        {...ctaIconStroke}
+      />
+      <path
+        d="M20.5 5.5A2.5 2.5 0 0 0 18 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3V5.5z"
+        {...ctaIconStroke}
       />
     </svg>
   )
@@ -18,8 +31,8 @@ export function HeroIconChat({ className, size = 20 }: IconProps) {
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
       <path
-        fill="currentColor"
-        d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm2 3v10.17L7.17 15H18V7H6zm2 2h8v2H8V9zm0 3h6v2H8v-2z"
+        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"
+        {...ctaIconStroke}
       />
     </svg>
   )

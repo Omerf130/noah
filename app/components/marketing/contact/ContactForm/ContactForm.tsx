@@ -17,9 +17,10 @@ import styles from './ContactForm.module.scss'
 
 type ContactFormProps = {
   defaultService?: ContactServiceSlug
+  compact?: boolean
 }
 
-function ContactFormInner({ defaultService = 'general' }: ContactFormProps) {
+function ContactFormInner({ defaultService = 'general', compact = false }: ContactFormProps) {
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormValues, string>>>({})
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -49,7 +50,11 @@ function ContactFormInner({ defaultService = 'general' }: ContactFormProps) {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+    <form
+      className={compact ? `${styles.form} ${styles.formCompact}` : styles.form}
+      onSubmit={handleSubmit}
+      noValidate
+    >
       <Input
         id="name"
         name="name"
@@ -107,10 +112,13 @@ function ContactFormInner({ defaultService = 'general' }: ContactFormProps) {
   )
 }
 
-export default function ContactForm({ defaultService = 'general' }: ContactFormProps) {
+export default function ContactForm({
+  defaultService = 'general',
+  compact = false,
+}: ContactFormProps) {
   return (
     <ClientMount fallback={<div className={styles.formShell} aria-hidden="true" />}>
-      <ContactFormInner defaultService={defaultService} />
+      <ContactFormInner defaultService={defaultService} compact={compact} />
     </ClientMount>
   )
 }

@@ -11,6 +11,7 @@ type ContactSectionProps = {
   showDetails?: boolean
   defaultService?: ContactServiceSlug
   asPage?: boolean
+  compact?: boolean
 }
 
 export default function ContactSection({
@@ -20,19 +21,26 @@ export default function ContactSection({
   showDetails = false,
   defaultService = 'general',
   asPage = false,
+  compact = false,
 }: ContactSectionProps) {
   const Tag = asPage ? 'div' : 'section'
+  const wrapperClass = compact
+    ? `${styles.wrapper} ${styles.wrapperCompact}`
+    : styles.wrapper
+  const containerClass = compact
+    ? `${styles.container} ${styles.containerCompact}`
+    : styles.container
 
   return (
-    <Tag className={styles.wrapper} id={id} aria-labelledby="contact-title">
+    <Tag className={wrapperClass} id={id} aria-labelledby="contact-title">
       <Container>
-        <div className={styles.container}>
+        <div className={containerClass}>
           <h2 id="contact-title" className={styles.title}>
             {title}
           </h2>
           <p className={styles.subtitle}>{subtitle}</p>
           {showDetails && <ContactDetails />}
-          <ContactForm defaultService={defaultService} />
+          <ContactForm defaultService={defaultService} compact={compact} />
         </div>
       </Container>
     </Tag>

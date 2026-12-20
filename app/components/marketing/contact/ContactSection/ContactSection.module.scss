@@ -37,6 +37,55 @@
   margin-bottom: $space-8;
 }
 
+.wrapperCompact {
+  padding: 68px $space-5;
+
+  @include respond-to(xl) {
+    padding: 47px $space-4;
+  }
+
+  @include respond-to(md) {
+    padding: 31px $space-3;
+  }
+}
+
+.containerCompact {
+  padding: 35px;
+
+  .subtitle {
+    margin-bottom: 26px;
+  }
+
+  @include respond-to(xl) {
+    padding: 28px;
+    border-top-width: 6px;
+    box-shadow: 0 10px 28px rgba(68, 40, 90, 0.1);
+
+    .title {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  @include respond-to(md) {
+    padding: 20px 18px;
+    border-radius: $radius-lg;
+
+    .subtitle {
+      margin-bottom: 16px;
+    }
+  }
+}
+
+.wrapperCompact {
+  @include respond-to(xl) {
+    padding-inline: 18px;
+  }
+
+  @include respond-to(md) {
+    padding-inline: 16px;
+  }
+}
+
 @include respond-to(xl) {
   .wrapper {
     padding: $space-12 $space-4;

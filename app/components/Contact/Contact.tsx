@@ -1,5 +1,9 @@
 import ContactSection from '../marketing/contact/ContactSection/ContactSection'
 
-export default function Contact() {
-  return <ContactSection />
+type ContactProps = {
+  compact?: boolean
+}
+
+export default function Contact({ compact = false }: ContactProps) {
+  return <ContactSection compact={compact} />
 }

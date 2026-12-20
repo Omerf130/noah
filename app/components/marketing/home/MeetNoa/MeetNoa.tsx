@@ -50,10 +50,10 @@ export default function MeetNoa() {
       id="about"
       aria-labelledby="meet-noa-title"
     >
+      <MeetNoaBackground />
       <Container className={styles.inner}>
         <div className={styles.grid}>
           <div className={styles.portraitColumn}>
-            <MeetNoaBackground />
             <div className={styles.portraitStage}>
               <Image
                 src="/pics/nice.png"
