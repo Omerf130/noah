@@ -3,25 +3,28 @@
 @use 'breakpoints' as *;
 
 .navWrapper {
+  --hero-purple: #552c70;
+  --hero-gold: #cc962a;
+  --hero-gold-light: #f9e7ae;
+  --hero-background: #fcf9f7;
+
   width: 100%;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(80, 8, 137, 0.08);
+  background:
+    linear-gradient(105deg, rgba(249, 231, 174, 0.35) 0%, transparent 42%),
+    linear-gradient(180deg, #fffdfb 0%, var(--hero-background) 100%);
+  border-bottom: 1px solid rgba(85, 44, 112, 0.08);
+  border-radius: 0 0 22px 22px;
   padding: 10px 0;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: $z-nav;
-  box-shadow: $shadow-sm;
+  box-shadow: 0 8px 24px rgba(72, 35, 95, 0.08);
   direction: rtl;
   transition:
     background-color 250ms ease,
-    backdrop-filter 250ms ease,
-    -webkit-backdrop-filter 250ms ease,
-    box-shadow 250ms ease,
-    border-color 250ms ease;
+    box-shadow 250ms ease;
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
@@ -29,63 +32,123 @@
 }
 
 .scrolled {
-  background: rgba(250, 247, 242, 0.58);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom-color: rgba(80, 8, 137, 0.1);
-  box-shadow: 0 1px 0 rgba(80, 8, 137, 0.05);
+  background:
+    linear-gradient(105deg, rgba(249, 231, 174, 0.28) 0%, transparent 40%),
+    rgba(252, 249, 247, 0.96);
+  box-shadow: 0 6px 20px rgba(72, 35, 95, 0.1);
 }
 
 .navContainer {
   @include container($container-max);
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: space-between;
+  gap: $space-4;
   position: relative;
 }
 
 .logo {
-  width: 90px;
-  height: 90px;
-  border-radius: 20%;
-  padding: 6px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   z-index: $z-nav-top;
-  order: 2;
+}
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    background: transparent !important;
-    mix-blend-mode: multiply;
+.logoImage {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  background: transparent !important;
+  mix-blend-mode: multiply;
+}
+
+.centerLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.navLink {
+  color: var(--hero-purple);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+  @include focus-visible;
+
+  &:hover {
+    background: rgba(233, 216, 247, 0.45);
   }
 }
 
-.navLinks {
+.navLinkActive {
+  background: rgba(249, 231, 174, 0.75);
+  color: var(--hero-purple);
+}
+
+.actions {
   display: flex;
   align-items: center;
-  gap: $space-6;
-  order: 1;
+  gap: 10px;
+  z-index: $z-nav-top;
+}
 
-  a {
-    color: $color-primary;
-    font-size: $font-size-md;
-    text-decoration: none;
-    font-weight: $font-weight-bold;
-    padding: $space-2 $space-4;
-    border-radius: $radius-md;
-    transition: $transition-base;
-    @include focus-visible;
+.contactCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--hero-gold);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(204, 150, 42, 0.28);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 
-    &:hover {
-      background: $color-primary;
-      color: $color-white;
-      padding: $space-4;
-    }
+  &:hover {
+    background: #b88420;
   }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  @include focus-visible;
+}
+
+.authLinks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.authLink {
+  color: var(--hero-purple);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+
+  &:hover {
+    background: rgba(233, 216, 247, 0.4);
+  }
+
+  @include focus-visible;
 }
 
 .hamburger {
@@ -99,15 +162,14 @@
   cursor: pointer;
   padding: 0;
   z-index: $z-nav-top;
-  position: relative;
-  order: 1;
+  justify-self: end;
   @include focus-visible;
 }
 
 .hamburgerLine {
   width: 100%;
   height: 3px;
-  background: $color-primary;
+  background: var(--hero-purple);
   border-radius: 3px;
   transition: all $transition-base;
   transform-origin: center;
@@ -117,11 +179,28 @@
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.45);
   z-index: $z-overlay;
 }
 
+.mobileDrawer {
+  display: none;
+}
+
 @include respond-to(lg) {
+  .centerLinks,
+  .actions {
+    display: none;
+  }
+
+  .navContainer {
+    grid-template-columns: 1fr auto;
+  }
+
+  .logo {
+    justify-self: start;
+  }
+
   .hamburger {
     display: flex;
   }
@@ -130,89 +209,77 @@
     display: block;
   }
 
-  .navLinks {
+  .mobileDrawer {
+    display: flex;
+    flex-direction: column;
     position: fixed;
     top: 0;
     right: 0;
     height: 100vh;
-    width: 280px;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    padding: 100px $space-7 $space-7;
-    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.2);
+    width: min(300px, 88vw);
+    background: #fffefb;
+    padding: 96px 24px 24px;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
     transform: translateX(100%);
     transition: transform $transition-base;
-    gap: 0;
     z-index: $z-nav;
-    order: 1;
-
-    a {
-      width: 100%;
-      padding: 15px 0;
-      font-size: 1.1rem;
-      border-bottom: 1px solid $color-border-light;
-      text-align: right;
-
-      &:hover {
-        background: transparent;
-        color: $color-primary;
-        padding-right: 10px;
-        padding-left: 0;
-      }
-
-      &:last-child {
-        border-bottom: none;
-      }
-    }
-
-    &.navLinksOpen {
-      transform: translateX(0);
-    }
+    gap: 0;
   }
 
-  .hamburger {
-    &[aria-expanded='true'] {
-      .hamburgerLine {
-        &:nth-child(1) {
-          transform: rotate(45deg) translate(8px, 8px);
-        }
+  .mobileDrawerOpen {
+    transform: translateX(0);
+  }
 
-        &:nth-child(2) {
-          opacity: 0;
-        }
+  .mobileLink {
+    width: 100%;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(85, 44, 112, 0.1);
+    color: var(--hero-purple);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.05rem;
+  }
 
-        &:nth-child(3) {
-          transform: rotate(-45deg) translate(8px, -8px);
-        }
-      }
+  .mobileLinkActive {
+    color: #b88420;
+  }
+
+  .mobileContactCta {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    border-radius: 999px;
+    background: var(--hero-gold);
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .logoImage {
+    width: 64px;
+    height: 64px;
+  }
+
+  .hamburger[aria-expanded='true'] .hamburgerLine {
+    &:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
     }
-  }
 
-  .logo {
-    width: 75px;
-    height: 75px;
-    order: 2;
-  }
+    &:nth-child(2) {
+      opacity: 0;
+    }
 
-  .scrolled {
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    &:nth-child(3) {
+      transform: rotate(-45deg) translate(8px, -8px);
+    }
   }
 }
 
 @include respond-to(sm) {
-  .logo {
-    width: 65px;
-    height: 65px;
-  }
-
-  .navLinks {
-    width: 100%;
-    padding: 90px $space-5 $space-5;
+  .logoImage {
+    width: 58px;
+    height: 58px;
   }
 }

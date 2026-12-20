@@ -30,8 +30,8 @@
   --radius-pill: #{$radius-pill};
   --shadow-md: #{$shadow-md};
   --transition-base: #{$transition-base};
-  /* Nav bar: logo + vertical padding (10px + 10px) — desktop 90px logo */
-  --nav-height: 110px;
+  /* Marketing header: ~72px logo + vertical padding */
+  --nav-height: 92px;
 }
 
 html {
@@ -48,15 +48,13 @@ html {
 
 @media (max-width: 768px) {
   :root {
-    /* 75px logo + 20px padding */
-    --nav-height: 95px;
+    --nav-height: 84px;
   }
 }
 
 @media (max-width: 480px) {
   :root {
-    /* 65px logo + 20px padding */
-    --nav-height: 85px;
+    --nav-height: 78px;
   }
 }
 

@@ -73,6 +73,7 @@ export function buildPublicAuthNavigation(user: SafeUser | null): PublicAuthNavi
 }
 
 export const marketingNavLinks = [
+  { href: '/', label: 'דף הבית' },
   { href: '/courses', label: 'קורסים' },
   { href: '/private-lessons', label: 'שיעורים פרטיים' },
   { href: '/personal-guidance', label: 'ליווי אישי' },

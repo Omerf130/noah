@@ -1,0 +1,60 @@
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #fcf9f7;
+}
+
+.gradientLayers {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 58% 52% at 70% 96%, rgba(255, 245, 216, 0.92), transparent 64%),
+    radial-gradient(ellipse 54% 48% at 88% 94%, rgba(251, 233, 176, 0.82), transparent 60%),
+    radial-gradient(ellipse 46% 40% at 100% 100%, rgba(249, 227, 160, 0.72), transparent 58%),
+    radial-gradient(ellipse 55% 70% at 12% 88%, rgba(233, 216, 247, 0.75), transparent 58%),
+    radial-gradient(ellipse 45% 50% at 88% 18%, rgba(249, 231, 174, 0.55), transparent 52%),
+    radial-gradient(ellipse 70% 60% at 52% 42%, rgba(255, 255, 255, 0.92), transparent 65%),
+    linear-gradient(122deg, #fcf9f7 0%, #faf6f2 32%, #fff5d8 68%, #fbe9b0 100%);
+}
+
+.waveSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lavenderWave {
+  opacity: 0.9;
+}
+
+.lavenderWaveSoft {
+  opacity: 0.38;
+}
+
+.goldCurve,
+.goldCurveThin {
+  opacity: 0.85;
+}
+
+.lavenderGlow,
+.goldGlow,
+.warmLowerGlow,
+.warmCornerGlow {
+  filter: blur(2px);
+}
+
+.warmLowerGlow {
+  opacity: 1;
+}
+
+.warmCornerGlow {
+  opacity: 0.98;
+}
+
+.warmLowerSweep {
+  opacity: 0.9;
+}

@@ -1,11 +1,70 @@
 export const homepageHero = {
-  title: 'ללמוד סיעוד בדרך אחרת, בנוח.',
-  subtitle: 'להצליח בלימודים מבלי לוותר על החיים שמסביב',
-  lead: 'קורסים דיגיטליים, שיעורים פרטיים, ליווי אישי וכלים שנבנו במיוחד לסטודנטים לסיעוד כדי להבין את החומר לעומק, לתרגל בצורה נכונה ולהגיע למבחנים עם יותר ביטחון ופחות לחץ.',
-  primaryCta: 'הכירו את השירותים',
-  primaryHref: '/#services',
+  headlineLine1: 'להצליח בלימודי אחיות',
+  headlineLine2: 'מבלי לוותר על החיים מסביב',
+  bodyLine1: 'לימודי סיעוד יכולים להרגיש אחרת.',
+  bodyLine2: 'ללמוד בצורה ברורה, מסודרת ורגועה יותר,',
+  bodyLine3: 'להבין את החומר באמת ולהגיע למבחנים עם יותר ביטחון.',
+  primaryCta: 'לקורסים שלי',
+  primaryHref: '/courses',
   secondaryCta: 'התייעצו איתי',
   secondaryHref: '/contact',
+  portraitAlt: 'נועה מחזיקה ספרי לימוד — ליווי לסטודנטים לסיעוד',
+}
+
+export const homepageHeroBenefitCards = [
+  {
+    id: 'confidence',
+    title: 'יותר ביטחון',
+    description: 'לקראת מבחנים ותרגולים',
+    icon: 'checkCircle' as const,
+    position: 'upperLeft' as const,
+    rotation: -3,
+  },
+  {
+    id: 'nursing',
+    title: 'לימודי סיעוד',
+    description: 'בצורה ברורה ומסודרת',
+    icon: 'stethoscope' as const,
+    position: 'upperRight' as const,
+    rotation: 2,
+  },
+  {
+    id: 'calm',
+    title: 'פחות לחץ',
+    description: 'יותר סדר ושקט בלמידה',
+    icon: 'heartOutline' as const,
+    position: 'lowerLeft' as const,
+    rotation: -2,
+  },
+] as const
+
+export const homepageHeroServiceHighlights = [
+  {
+    id: 'courses',
+    title: 'קורסים דיגיטליים',
+    description: 'למידה מסודרת בקצב שלך',
+    href: '/courses',
+    icon: 'laptop' as const,
+  },
+  {
+    id: 'lessons',
+    title: 'שיעורים פרטיים',
+    description: 'חיזוק מדויק בנושאים שלך',
+    href: '/private-lessons',
+    icon: 'graduation' as const,
+  },
+  {
+    id: 'guidance',
+    title: 'ליווי אישי',
+    description: 'תמיכה ומענה לאורך הדרך',
+    href: '/personal-guidance',
+    icon: 'heart' as const,
+  },
+] as const
+
+export const headerContactCta = {
+  label: 'בואו נדבר',
+  href: '/contact',
 }
 
 export const homepageMetrics = [
