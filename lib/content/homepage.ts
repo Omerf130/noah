@@ -97,42 +97,36 @@ export const homepagePainPoints = {
 } as const
 
 export const homepageServices = {
-  title: 'השירותים שלי',
+  title: 'הדרך שלך מתחילה כאן',
+  subtitleLines: [
+    'כל אחד ואחת לומדים אחרת וכל שלב בלימודים דורש משהו קצת אחר.',
+    'בנוח אפשר לבחור את הדרך שמתאימה בדיוק לחיים שלך, לקצב שלך ולמטרות שלך.',
+  ],
+  ctaLabel: 'לפרטים נוספים',
   items: [
     {
       id: 'courses',
       title: 'קורסים דיגיטליים',
-      text: 'ללמוד בזמן ובקצב שמתאימים לכם, עם הסברים ברורים, תרגול, מבחנים ופתרונות מצולמים כדי להגיע למבחן עם ביטחון אמיתי.',
+      text: 'למידה מסודרת וברורה בקצב שלך, עם הסברים, תרגול וכל מה שצריך כדי להבין באמת.',
       href: '/courses',
-      accent: 'purple' as const,
-      icon: 'book' as const,
+      icon: 'laptop' as const,
     },
     {
       id: 'lessons',
       title: 'שיעורים פרטיים',
-      text: 'להתחזק בדיוק בנושאים שאתם צריכים באופן אישי, בזוג או בקבוצה ולבנות ביטחון בנושאים החשובים ביותר.',
+      text: 'חיזוק ממוקד בנושאים שמאתגרים אותך, עם הסברים ברורים ותרגול בקצב שלך.',
       href: '/private-lessons',
-      accent: 'lavender' as const,
-      icon: 'sparkle' as const,
+      icon: 'graduation' as const,
     },
     {
       id: 'guidance',
       title: 'ליווי אישי',
-      text: 'להתמיד בלמידה באמצעות תוכנית למידה מותאמת אישית וליווי צמוד שיעזרו לכם לשמור על שגרה ולהגיע ליעדים שלכם.',
+      text: 'תמיכה אישית לאורך הדרך, עם הכוונה, סדר ומענה שמותאם בדיוק לפי הצורך שלך.',
       href: '/personal-guidance',
-      accent: 'gold' as const,
-      icon: 'calendar' as const,
-    },
-    {
-      id: 'products',
-      title: 'חנות מוצרים',
-      text: 'כלים וחומרי לימוד שנבנו במיוחד לסטודנטים לסיעוד כדי ללמוד בצורה מסודרת, יעילה ונוחה יותר.',
-      href: '/products',
-      accent: 'amber' as const,
-      icon: 'checklist' as const,
+      icon: 'heart' as const,
     },
   ],
-}
+} as const
 
 export const homepageWhyNoah = {
   title: 'למה ללמוד עם "נוח"?',
