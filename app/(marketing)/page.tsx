@@ -36,9 +36,9 @@ export default function Home() {
       />
       <Hero />
       <MetricsBand />
+      <PainPoints />
       <ServicesShowcase />
       <ProofSection />
-      <PainPoints />
       <MeetNoa />
       <Testimonials />
       <ConversionBand

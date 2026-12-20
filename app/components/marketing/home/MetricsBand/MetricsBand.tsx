@@ -4,12 +4,15 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import Container from '../../../ui/Container/Container'
 import SectionBand from '../../SectionBand/SectionBand'
+import { heeboMarketing } from '../../marketing-font'
 import { homepageMetrics } from '../../../../../lib/content/homepage'
 import styles from './MetricsBand.module.scss'
 
 export type MetricBandItem = {
   value?: number
+  prefix?: string
   suffix?: string
+  displayValue?: string
   label: string
 }
 
@@ -18,12 +21,14 @@ type MetricItemProps = {
   index: number
   isVisible: boolean
   reducedMotion: boolean
+  panel: boolean
 }
 
-function MetricItem({ metric, index, isVisible, reducedMotion }: MetricItemProps) {
+function MetricItem({ metric, index, isVisible, reducedMotion, panel }: MetricItemProps) {
   const [count, setCount] = useState(0)
   const hasAnimated = useRef(false)
-  const hasNumericValue = typeof metric.value === 'number'
+  const isStatic = typeof metric.displayValue === 'string'
+  const hasNumericValue = typeof metric.value === 'number' && !isStatic
 
   useEffect(() => {
     if (!hasNumericValue || !isVisible || hasAnimated.current) return
@@ -44,20 +49,25 @@ function MetricItem({ metric, index, isVisible, reducedMotion }: MetricItemProps
     requestAnimationFrame(tick)
   }, [hasNumericValue, isVisible, metric.value, reducedMotion])
 
+  const valueText = isStatic
+    ? metric.displayValue
+    : hasNumericValue
+      ? `${metric.prefix ?? ''}${count}${metric.suffix ?? ''}`
+      : metric.label
+
   return (
     <motion.div
-      className={styles.item}
-      initial={reducedMotion ? {} : { opacity: 0, y: 20 }}
+      className={panel ? styles.panelItem : styles.item}
+      initial={reducedMotion ? {} : { opacity: 0, y: panel ? 12 : 20 }}
       animate={isVisible ? { opacity: 1, y: 0 } : {}}
       transition={{ delay: reducedMotion ? 0 : index * 0.1 }}
     >
-      {hasNumericValue ? (
+      {panel || hasNumericValue || isStatic ? (
         <>
-          <span className={styles.number}>
-            {count}
-            {metric.suffix}
+          <span className={styles.number} dir="ltr">
+            {valueText}
           </span>
-          <span className={styles.label}>{metric.label}</span>
+          <span className={styles.label}>{isStatic || hasNumericValue ? metric.label : ''}</span>
         </>
       ) : (
         <span className={styles.labelOnly}>{metric.label}</span>
@@ -68,12 +78,17 @@ function MetricItem({ metric, index, isVisible, reducedMotion }: MetricItemProps
 
 type MetricsBandProps = {
   metrics?: MetricBandItem[]
+  variant?: 'panel' | 'legacy'
 }
 
-export default function MetricsBand({ metrics = homepageMetrics }: MetricsBandProps) {
+export default function MetricsBand({
+  metrics = [...homepageMetrics],
+  variant = 'panel',
+}: MetricsBandProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const [isVisible, setIsVisible] = useState(false)
   const reducedMotion = useReducedMotion() ?? false
+  const isPanel = variant === 'panel'
   const gridClass =
     metrics.length === 3 ? styles.gridThree : metrics.length === 4 ? styles.gridFour : styles.gridAuto
 
@@ -88,23 +103,42 @@ export default function MetricsBand({ metrics = homepageMetrics }: MetricsBandPr
     return () => observer.disconnect()
   }, [])
 
+  const body = (
+    <section
+      ref={sectionRef}
+      className={isPanel ? styles.panelSection : styles.wrapper}
+      aria-label="נתוני ביצועים"
+    >
+      <Container>
+        <div
+          className={
+            isPanel
+              ? styles.panel
+              : [styles.grid, gridClass].filter(Boolean).join(' ')
+          }
+        >
+          {metrics.map((metric, index) => (
+            <MetricItem
+              key={metric.label}
+              metric={metric}
+              index={index}
+              isVisible={isVisible}
+              reducedMotion={reducedMotion}
+              panel={isPanel}
+            />
+          ))}
+        </div>
+      </Container>
+    </section>
+  )
+
+  if (isPanel) {
+    return <div className={`${styles.panelOuter} ${heeboMarketing.className}`}>{body}</div>
+  }
+
   return (
     <SectionBand variant="purple" className={styles.band}>
-      <section ref={sectionRef} className={styles.wrapper}>
-        <Container>
-          <div className={[styles.grid, gridClass].filter(Boolean).join(' ')}>
-            {metrics.map((metric, index) => (
-              <MetricItem
-                key={metric.label}
-                metric={metric}
-                index={index}
-                isVisible={isVisible}
-                reducedMotion={reducedMotion}
-              />
-            ))}
-          </div>
-        </Container>
-      </section>
+      {body}
     </SectionBand>
   )
 }

@@ -41,7 +41,7 @@ export default function PersonalGuidancePage() {
           ctaLabel={content.hero.ctaLabel}
         />
 
-        <MetricsBand metrics={content.metrics} />
+        <MetricsBand metrics={content.metrics} variant="legacy" />
 
         <PainPoints title={content.audience.title} items={content.audience.items} />
 

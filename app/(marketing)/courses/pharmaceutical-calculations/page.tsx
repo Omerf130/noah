@@ -55,7 +55,7 @@ export default function PharmaceuticalCalculationsPage() {
           ctaLabel={course.hero.ctaLabel}
         />
 
-        <MetricsBand metrics={course.metrics} />
+        <MetricsBand metrics={course.metrics} variant="legacy" />
 
         <section className={[styles.section, styles.warm].join(' ')}>
           <Container>

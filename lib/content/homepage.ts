@@ -68,11 +68,33 @@ export const headerContactCta = {
 }
 
 export const homepageMetrics = [
-  { value: 97, suffix: '%+', label: 'אחוז מעבר' },
-  { value: 10, suffix: '+', label: 'סטודנטים שליוויתי' },
-  { value: 100, suffix: '%', label: 'ליווי מותאם אישית' },
-  { value: 50, suffix: '+', label: 'שעות לימוד' },
-]
+  { value: 10, prefix: '+', label: 'סטודנטים שליוויתי' },
+  { displayValue: '1:1', label: 'התאמה אישית לדרך שלך' },
+  { value: 99, suffix: '%', label: 'אחוזי הצלחה' },
+  { value: 50, prefix: '+', label: 'שעות הדרכה' },
+] as const
+
+export const homepagePainPoints = {
+  headlineLine1: 'זה נשמע לך',
+  headlineLine2: 'מוכר?',
+  bodyLines: [
+    'לפעמים הקושי הוא לא בחומר עצמו',
+    'אלא בעומס, בלחץ ובתחושה שלא ברור',
+    'מאיפה בכלל להתחיל.',
+  ],
+  empathyText:
+    'אם אפילו אחד מהמשפטים האלה מרגיש לך מוכר כנראה שהגעת למקום הנכון.',
+  ctaLabel: 'נמצא את הדרך שמתאימה לך',
+  ctaHref: '/#services',
+  items: [
+    'גם אחרי שעות של השקעה אין לך תחושת ביטחון',
+    'החומר רק הולך ומצטבר',
+    'רמת הלחץ עולה לפני מבחנים',
+    'לא תמיד ברור לך איך ללמוד נכון',
+    'הפחד להיכשל מתחיל להשתלט עליך',
+    'העומס לא משאיר לך זמן לעצמך',
+  ],
+} as const
 
 export const homepageServices = {
   title: 'השירותים שלי',

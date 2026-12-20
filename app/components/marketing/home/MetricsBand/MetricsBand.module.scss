@@ -1,6 +1,68 @@
 @use 'variables' as *;
 @use 'breakpoints' as *;
 
+.panelOuter {
+  --metrics-gold: #cc962a;
+  --metrics-purple: #552c70;
+  background: #fcf9f7;
+}
+
+.panelSection {
+  padding: clamp(20px, 3vw, 28px) 0 clamp(24px, 3.5vw, 36px);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  min-height: clamp(96px, 8vw, 112px);
+  padding: clamp(14px, 2vw, 18px) clamp(12px, 2vw, 20px);
+  border-radius: 20px;
+  background: $color-white;
+  box-shadow:
+    0 14px 36px rgba(58, 6, 102, 0.08),
+    0 4px 12px rgba(58, 6, 102, 0.04);
+}
+
+.panelItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 4px clamp(8px, 1.2vw, 14px);
+
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 12%;
+    bottom: 12%;
+    left: 0;
+    width: 1px;
+    background: rgba(85, 44, 112, 0.12);
+  }
+}
+
+.panelItem .number {
+  display: block;
+  font-size: clamp(2rem, 3.2vw, 2.65rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--metrics-gold);
+  letter-spacing: -0.02em;
+}
+
+.panelItem .label {
+  display: block;
+  font-size: clamp(0.86rem, 1.2vw, 0.98rem);
+  font-weight: 700;
+  color: var(--metrics-purple);
+  line-height: 1.35;
+}
+
+// Legacy purple band (service pages)
 .band {
   background: linear-gradient(
     135deg,
@@ -12,26 +74,6 @@
 
 .wrapper {
   padding: $space-13 $space-5;
-}
-
-.header {
-  text-align: center;
-  margin-bottom: $space-11;
-}
-
-.title {
-  font-size: $font-size-5xl;
-  font-weight: $font-weight-black;
-  margin: 0 0 $space-4;
-  color: $color-white;
-}
-
-.subtitle {
-  font-size: $font-size-lg;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.85);
-  max-width: 560px;
-  margin-inline: auto;
 }
 
 .grid {
@@ -84,14 +126,28 @@
   line-height: 1.5;
 }
 
-.desc {
-  display: block;
-  font-size: $font-size-sm;
-  color: rgba(255, 255, 255, 0.78);
-  line-height: 1.6;
-}
-
 @include respond-to(xl) {
+  .panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 0;
+    row-gap: 4px;
+  }
+
+  .panelItem:nth-child(2)::after {
+    display: none;
+  }
+
+  .panelItem:nth-child(odd):not(:nth-child(3)):not(:nth-child(1))::after,
+  .panelItem:nth-child(1)::after,
+  .panelItem:nth-child(3)::after {
+    display: block;
+  }
+
+  .panelItem:nth-child(2)::after,
+  .panelItem:nth-child(4)::after {
+    display: none;
+  }
+
   .gridFour,
   .gridThree {
     grid-template-columns: repeat(2, 1fr);
@@ -99,6 +155,10 @@
 }
 
 @include respond-to(md) {
+  .panelSection {
+    padding: 18px 0 24px;
+  }
+
   .wrapper {
     padding: $space-11 $space-4;
   }
@@ -108,8 +168,21 @@
   .gridAuto {
     grid-template-columns: 1fr;
   }
+}
 
-  .title {
-    font-size: $font-size-3xl;
+@media (max-width: 640px) {
+  .panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 14px 10px;
+  }
+
+  .panelItem:nth-child(1)::after,
+  .panelItem:nth-child(3)::after {
+    display: block;
+  }
+
+  .panelItem:nth-child(2)::after,
+  .panelItem:nth-child(4)::after {
+    display: none;
   }
 }
