@@ -1,0 +1,16 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.empty {
+  color: admin.$admin-color-text-muted;
+  font-size: 0.95rem;
+  line-height: 1.75;
+
+  p {
+    margin: 0 0 admin.$admin-space-3;
+  }
+
+  ul {
+    margin: 0;
+    padding-right: admin.$admin-space-5;
+  }
+}

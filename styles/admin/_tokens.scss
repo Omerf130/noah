@@ -1,0 +1,72 @@
+// Admin workspace design tokens — isolated from marketing globals.
+
+$admin-color-deep: #512267;
+$admin-color-secondary: #9455af;
+$admin-color-lavender: #f0e3f8;
+$admin-color-lavender-deep: #e2cceb;
+$admin-color-lavender-rich: #d9b8eb;
+$admin-color-ivory: #faf6ee;
+$admin-color-ivory-warm: #fffdfb;
+$admin-color-gold: #c99b39;
+$admin-color-gold-muted: #b8892f;
+$admin-color-gold-soft: rgba(201, 155, 57, 0.28);
+$admin-color-gold-soft-strong: rgba(201, 155, 57, 0.36);
+$admin-color-white: #ffffff;
+$admin-color-card-surface: rgba(255, 255, 255, 0.94);
+$admin-color-text: #3a2147;
+$admin-color-text-muted: #665673;
+$admin-color-text-on-active: #ffffff;
+$admin-color-border: rgba(81, 34, 103, 0.13);
+$admin-color-border-soft: rgba(81, 34, 103, 0.08);
+$admin-color-shadow: rgba(81, 34, 103, 0.1);
+$admin-color-shadow-strong: rgba(81, 34, 103, 0.16);
+$admin-color-overlay: rgba(46, 22, 56, 0.35);
+$admin-color-overlay-dim: rgba(35, 18, 42, 0.55);
+$admin-color-drawer-solid: #f3e8fa;
+$admin-color-focus: #9455af;
+$admin-color-disabled-bg: rgba(81, 34, 103, 0.04);
+$admin-color-disabled-text: rgba(81, 34, 103, 0.5);
+$admin-color-icon-purple-bg: rgba(148, 85, 175, 0.2);
+$admin-color-icon-purple-fg: #4a1f62;
+$admin-color-icon-gold-fg: #7a5718;
+
+$admin-gradient-sidebar: linear-gradient(180deg, #f3e9fa 0%, #f8f1fa 46%, #faf5ef 100%);
+$admin-gradient-active: linear-gradient(135deg, #623074 0%, #512267 52%, #461c59 100%);
+$admin-gradient-workspace: linear-gradient(
+  158deg,
+  #efe2f6 0%,
+  #f7f0ea 38%,
+  #f3e8f7 72%,
+  #faf4f8 100%
+);
+$admin-gradient-banner: linear-gradient(118deg, #fbf6ff 0%, #f5ebf9 44%, #faf4ed 100%);
+
+$admin-radius-sm: 8px;
+$admin-radius-md: 12px;
+$admin-radius-lg: 16px;
+$admin-radius-pill: 999px;
+
+$admin-shadow-sm: 0 1px 3px $admin-color-shadow;
+$admin-shadow-md: 0 5px 20px rgba(81, 34, 103, 0.1);
+$admin-shadow-card: 0 8px 26px rgba(81, 34, 103, 0.085);
+
+$admin-sidebar-width: 255px;
+$admin-topbar-height: 58px;
+
+$admin-space-1: 4px;
+$admin-space-2: 8px;
+$admin-space-3: 12px;
+$admin-space-4: 16px;
+$admin-space-5: 20px;
+$admin-space-6: 24px;
+$admin-space-7: 32px;
+
+$admin-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+$admin-sidebar-breakpoint: 769px;
+
+$admin-z-drawer-root: 500;
+$admin-z-drawer-overlay: 501;
+$admin-z-drawer-panel: 502;
+
+$admin-topbar-height-mobile: 56px;

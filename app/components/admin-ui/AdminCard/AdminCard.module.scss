@@ -1,0 +1,16 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.card {
+  padding: admin.$admin-space-5;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-lg;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: admin.$admin-shadow-card;
+}
+
+.title {
+  margin: 0 0 admin.$admin-space-3;
+  color: admin.$admin-color-deep;
+  font-size: 1.05rem;
+  font-weight: 800;
+}

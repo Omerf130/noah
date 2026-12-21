@@ -1,0 +1,17 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: admin.$admin-space-1 admin.$admin-space-3;
+  border-radius: admin.$admin-radius-pill;
+  background: admin.$admin-color-lavender;
+  color: admin.$admin-color-deep;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.gold {
+  background: admin.$admin-color-gold-soft;
+  color: #7a5a18;
+}

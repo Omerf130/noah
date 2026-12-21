@@ -1,0 +1,74 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: admin.$admin-space-2;
+  min-height: 36px;
+  padding: 5px admin.$admin-space-2;
+  border-radius: admin.$admin-radius-md;
+  border: 1px solid transparent;
+  color: admin.$admin-color-text;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 2px;
+  }
+}
+
+.label {
+  flex: 1;
+  text-align: right;
+  line-height: 1.3;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: #8649a3;
+}
+
+.item:not(.disabled):not(.active):hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.active {
+  background: admin.$admin-gradient-active;
+  border-color: transparent;
+  box-shadow: admin.$admin-shadow-md;
+  color: admin.$admin-color-text-on-active;
+
+  .icon {
+    color: admin.$admin-color-text-on-active;
+  }
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-gold;
+    outline-offset: 2px;
+  }
+}
+
+.disabled {
+  cursor: not-allowed;
+  color: admin.$admin-color-disabled-text;
+  background: transparent;
+
+  .icon {
+    color: admin.$admin-color-disabled-text;
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

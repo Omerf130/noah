@@ -1,0 +1,21 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: admin.$admin-space-3;
+  margin-bottom: admin.$admin-space-4;
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .grid {
+    gap: admin.$admin-space-2;
+    margin-bottom: admin.$admin-space-3;
+  }
+}

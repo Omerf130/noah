@@ -1,0 +1,152 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.root {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: admin.$admin-space-3;
+  max-width: min(280px, 42vw);
+  padding: admin.$admin-space-1 admin.$admin-space-2 admin.$admin-space-1 admin.$admin-space-3;
+  border: 1px solid admin.$admin-color-border-soft;
+  border-radius: admin.$admin-radius-pill;
+  background: rgba(255, 255, 255, 0.78);
+  color: admin.$admin-color-text;
+  cursor: pointer;
+  box-shadow: admin.$admin-shadow-sm;
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 2px;
+  }
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: admin.$admin-gradient-active;
+  color: admin.$admin-color-text-on-active;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.triggerText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  text-align: right;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 160px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.role {
+  color: admin.$admin-color-text-muted;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.chevron {
+  margin-inline-start: auto;
+  color: admin.$admin-color-secondary;
+  font-size: 0.85rem;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + admin.$admin-space-2);
+  left: 0;
+  z-index: 40;
+  min-width: 220px;
+  padding: admin.$admin-space-2;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-md;
+  background: admin.$admin-color-ivory-warm;
+  box-shadow: admin.$admin-shadow-card;
+}
+
+.menuMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: admin.$admin-space-2 admin.$admin-space-3 admin.$admin-space-3;
+  border-bottom: 1px solid admin.$admin-color-border-soft;
+  margin-bottom: admin.$admin-space-1;
+}
+
+.menuName {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: admin.$admin-color-deep;
+}
+
+.menuEmail {
+  font-size: 0.76rem;
+  color: admin.$admin-color-text-muted;
+  word-break: break-all;
+}
+
+.menuItem,
+.menuItemButton {
+  display: block;
+  width: 100%;
+  padding: admin.$admin-space-2 admin.$admin-space-3;
+  border: none;
+  border-radius: admin.$admin-radius-sm;
+  background: transparent;
+  color: admin.$admin-color-text;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: right;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: admin.$admin-color-lavender;
+  }
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 1px;
+  }
+}
+
+.logoutForm {
+  margin: admin.$admin-space-1 0 0;
+  padding-top: admin.$admin-space-1;
+  border-top: 1px solid admin.$admin-color-border-soft;
+}
+
+.menuItemButton {
+  color: admin.$admin-color-deep;
+}
+
+@media (max-width: 768px) {
+  .trigger {
+    max-width: none;
+    padding: admin.$admin-space-1;
+    border-radius: 50%;
+  }
+
+  .triggerText {
+    display: none;
+  }
+
+  .chevron {
+    display: none;
+  }
+}

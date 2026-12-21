@@ -1,0 +1,104 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.section {
+  padding: admin.$admin-space-3 admin.$admin-space-4;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-lg;
+  background: admin.$admin-color-card-surface;
+  box-shadow: admin.$admin-shadow-card;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: admin.$admin-space-2;
+  margin-bottom: admin.$admin-space-3;
+}
+
+.bolt {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: admin.$admin-color-gold-soft-strong;
+  color: admin.$admin-color-icon-gold-fg;
+}
+
+.title {
+  margin: 0;
+  color: admin.$admin-color-deep;
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: admin.$admin-space-2;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: admin.$admin-space-2;
+  width: 100%;
+  min-height: 64px;
+  padding: admin.$admin-space-2 admin.$admin-space-3;
+  border: 1px solid rgba(81, 34, 103, 0.1);
+  border-radius: admin.$admin-radius-md;
+  background: linear-gradient(180deg, #fffdfb 0%, #faf6f2 100%);
+  color: admin.$admin-color-disabled-text;
+  font: inherit;
+  cursor: not-allowed;
+
+  &:disabled {
+    opacity: 1;
+  }
+}
+
+.tileIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: admin.$admin-radius-sm;
+  background: linear-gradient(180deg, #ffffff 0%, admin.$admin-color-lavender 100%);
+  color: admin.$admin-color-icon-purple-fg;
+  box-shadow: inset 0 0 0 1px rgba(148, 85, 175, 0.1);
+}
+
+.tile:disabled:hover {
+  background: linear-gradient(180deg, #fffdfb 0%, #faf6f2 100%);
+}
+
+.tileLabel {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: right;
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .section {
+    padding: admin.$admin-space-3;
+  }
+
+  .tile {
+    min-height: 58px;
+    padding: admin.$admin-space-2;
+  }
+}

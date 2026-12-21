@@ -1,0 +1,41 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: admin.$admin-space-3;
+  min-height: admin.$admin-topbar-height;
+  padding: admin.$admin-space-2 admin.$admin-space-5;
+  border-bottom: 1px solid admin.$admin-color-border-soft;
+  background: rgba(252, 246, 252, 0.94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.start,
+.end {
+  display: flex;
+  align-items: center;
+  gap: admin.$admin-space-2;
+}
+
+.end {
+  margin-inline-start: auto;
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    min-height: admin.$admin-topbar-height-mobile;
+    padding: admin.$admin-space-1 admin.$admin-space-4;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar {
+    padding-inline: admin.$admin-space-3;
+  }
+}

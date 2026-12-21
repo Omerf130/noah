@@ -1,0 +1,119 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-md;
+  background: rgba(255, 255, 255, 0.9);
+  color: admin.$admin-color-deep;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 2px;
+  }
+}
+
+@media (min-width: admin.$admin-sidebar-breakpoint) {
+  .menuButton {
+    display: none;
+  }
+}
+
+.portalRoot {
+  position: fixed;
+  inset: 0;
+  z-index: admin.$admin-z-drawer-root;
+  pointer-events: none;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: admin.$admin-z-drawer-overlay;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: admin.$admin-color-overlay-dim;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: admin.$admin-z-drawer-panel;
+  display: flex;
+  flex-direction: column;
+  width: min(88vw, 340px);
+  height: 100dvh;
+  max-height: 100dvh;
+  border-left: 1px solid admin.$admin-color-border;
+  background: admin.$admin-color-drawer-solid;
+  box-shadow: -10px 0 32px rgba(46, 22, 56, 0.22);
+  pointer-events: auto;
+
+  @supports not (height: 100dvh) {
+    height: 100vh;
+    max-height: 100vh;
+  }
+}
+
+.drawerHeader {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: admin.$admin-space-3;
+  min-height: 52px;
+  padding: admin.$admin-space-2 admin.$admin-space-4;
+  border-bottom: 1px solid admin.$admin-color-border-soft;
+  background: admin.$admin-color-drawer-solid;
+}
+
+.drawerTitle {
+  margin: 0;
+  color: admin.$admin-color-deep;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-md;
+  background: admin.$admin-color-white;
+  color: admin.$admin-color-deep;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 2px;
+  }
+}
+
+.drawerBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: admin.$admin-color-drawer-solid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    transition: none;
+  }
+}

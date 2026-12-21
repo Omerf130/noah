@@ -1,0 +1,46 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: admin.$admin-space-4;
+  margin-bottom: admin.$admin-space-6;
+}
+
+.main {
+  max-width: 720px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: admin.$admin-space-3;
+  padding: admin.$admin-space-1 admin.$admin-space-3;
+  border-radius: admin.$admin-radius-pill;
+  background: admin.$admin-color-gold-soft;
+  color: admin.$admin-color-deep;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.title {
+  margin: 0 0 admin.$admin-space-3;
+  color: admin.$admin-color-deep;
+  font-size: clamp(1.65rem, 3.2vw, 2.1rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.lead {
+  margin: 0;
+  color: admin.$admin-color-text-muted;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: admin.$admin-space-2;
+}

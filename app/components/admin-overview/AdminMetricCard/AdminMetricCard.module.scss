@@ -1,0 +1,75 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: admin.$admin-space-2;
+  min-height: 100px;
+  padding: admin.$admin-space-3 admin.$admin-space-3 admin.$admin-space-2;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-lg;
+  background: admin.$admin-color-card-surface;
+  box-shadow: admin.$admin-shadow-card;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: admin.$admin-space-2;
+}
+
+.label {
+  color: admin.$admin-color-text-muted;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.iconWrap {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.iconPurple {
+  background: admin.$admin-color-icon-purple-bg;
+  color: admin.$admin-color-icon-purple-fg;
+  box-shadow: inset 0 0 0 1px rgba(148, 85, 175, 0.12);
+}
+
+.iconGold {
+  background: admin.$admin-color-gold-soft-strong;
+  color: admin.$admin-color-icon-gold-fg;
+  box-shadow: inset 0 0 0 1px rgba(201, 155, 57, 0.14);
+}
+
+.icon {
+  display: block;
+}
+
+.value {
+  margin: 0;
+  color: admin.$admin-color-deep;
+  font-size: clamp(1.32rem, 1.8vw, 1.55rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.valueUnavailable {
+  color: admin.$admin-color-text-muted;
+  font-weight: 800;
+}
+
+.hint {
+  margin: 0;
+  color: rgba(81, 34, 103, 0.42);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.25;
+}

@@ -1,0 +1,110 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 220px;
+  padding: admin.$admin-space-3 admin.$admin-space-4;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-lg;
+  background: admin.$admin-color-card-surface;
+  box-shadow: admin.$admin-shadow-card;
+}
+
+.header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: admin.$admin-space-2;
+  margin-bottom: admin.$admin-space-2;
+}
+
+.title {
+  margin: 0;
+  color: admin.$admin-color-deep;
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.titleIcon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: admin.$admin-color-icon-purple-bg;
+  color: admin.$admin-color-icon-purple-fg;
+  box-shadow: inset 0 0 0 1px rgba(148, 85, 175, 0.1);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.unavailable {
+  margin: 0;
+  padding: admin.$admin-space-2 0;
+  color: admin.$admin-color-text-muted;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: admin.$admin-space-2;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: admin.$admin-space-3;
+  padding: admin.$admin-space-2 admin.$admin-space-3;
+  border-radius: admin.$admin-radius-md;
+  background: admin.$admin-color-lavender;
+}
+
+.time {
+  flex-shrink: 0;
+  padding: admin.$admin-space-1 admin.$admin-space-2;
+  border-radius: admin.$admin-radius-pill;
+  background: admin.$admin-gradient-active;
+  color: admin.$admin-color-text-on-active;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.itemMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.student {
+  color: admin.$admin-color-deep;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.type {
+  color: admin.$admin-color-text-muted;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .card {
+    min-height: 0;
+  }
+}

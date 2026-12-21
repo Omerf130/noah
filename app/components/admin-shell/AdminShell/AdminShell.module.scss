@@ -1,0 +1,33 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.shell {
+  min-height: 100vh;
+  background: admin.$admin-gradient-workspace;
+  color: admin.$admin-color-text;
+  font-family: admin.$admin-font-family;
+}
+
+.body {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.workspace {
+  flex: 1;
+  min-width: 0;
+  padding: admin.$admin-space-5 admin.$admin-space-6 admin.$admin-space-6;
+  overflow-x: clip;
+}
+
+@media (max-width: 768px) {
+  .workspace {
+    padding: admin.$admin-space-4 admin.$admin-space-4 admin.$admin-space-5;
+  }
+}
+
+@media (max-width: 520px) {
+  .workspace {
+    padding: admin.$admin-space-3 admin.$admin-space-3 admin.$admin-space-4;
+  }
+}
