@@ -7,15 +7,10 @@ import {
   useRef,
   type ReactNode,
 } from 'react'
+import { supportsNativeDialog } from '../supports-native-dialog'
 import styles from './ConfirmDialog.module.scss'
 
-export function supportsNativeDialog(): boolean {
-  if (typeof HTMLDialogElement === 'undefined') {
-    return false
-  }
-
-  return typeof HTMLDialogElement.prototype.showModal === 'function'
-}
+export { supportsNativeDialog }
 
 type ConfirmDialogProps = {
   open: boolean

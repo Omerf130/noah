@@ -20,6 +20,13 @@
   overflow-x: clip;
 }
 
+@media (min-width: admin.$admin-sidebar-breakpoint) {
+  .body {
+    padding-right: admin.$admin-sidebar-width;
+    padding-left: 0;
+  }
+}
+
 @media (max-width: 768px) {
   .workspace {
     padding: admin.$admin-space-4 admin.$admin-space-4 admin.$admin-space-5;

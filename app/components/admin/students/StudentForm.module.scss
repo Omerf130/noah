@@ -1,0 +1,174 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: admin.$admin-space-4;
+}
+
+.sectionTitle {
+  margin: 0 0 admin.$admin-space-2;
+  color: admin.$admin-color-deep;
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: admin.$admin-space-3;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: admin.$admin-space-1;
+
+  label {
+    color: admin.$admin-color-text-muted;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+}
+
+.input {
+  width: 100%;
+  min-height: 38px;
+  padding: admin.$admin-space-2 admin.$admin-space-3;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-md;
+  background: #fff;
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+.serviceCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: admin.$admin-space-2;
+  margin-bottom: admin.$admin-space-3;
+}
+
+.serviceCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: admin.$admin-space-2;
+  min-height: 52px;
+  padding: admin.$admin-space-2 admin.$admin-space-3;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+
+  &:has(.serviceInput:checked) {
+    border-color: #9455af;
+    background: rgba(248, 242, 252, 0.95);
+  }
+
+  &:has(.serviceInput:focus-visible) {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 2px;
+  }
+}
+
+.serviceInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.serviceIcon {
+  display: grid;
+  place-items: center;
+  color: admin.$admin-color-deep;
+}
+
+.serviceLabel {
+  flex: 1;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: admin.$admin-color-text;
+}
+
+.serviceCheck {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #512267;
+  color: #fff;
+  font-size: 0.62rem;
+  line-height: 18px;
+  text-align: center;
+}
+
+.serviceCard:has(.serviceInput:checked) .serviceCheck {
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .serviceCards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.error {
+  margin: 0;
+  color: #9b3b3b;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.warningBox {
+  padding: admin.$admin-space-3;
+  border: 1px solid rgba(201, 155, 57, 0.35);
+  border-radius: admin.$admin-radius-md;
+  background: rgba(201, 155, 57, 0.08);
+  color: admin.$admin-color-text;
+  font-size: 0.82rem;
+  line-height: 1.5;
+
+  ul {
+    margin: admin.$admin-space-2 0 0;
+    padding-inline-start: 1.2rem;
+  }
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: admin.$admin-space-2;
+  margin-top: admin.$admin-space-4;
+
+  :global(a),
+  :global(button) {
+    min-height: 38px;
+  }
+}
+
+.successMessage {
+  margin: 0 0 admin.$admin-space-3;
+  padding: admin.$admin-space-3;
+  border-radius: admin.$admin-radius-md;
+  background: rgba(61, 139, 95, 0.1);
+  color: #2f7354;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.errorSummary {
+  margin: 0 0 admin.$admin-space-3;
+  padding: admin.$admin-space-3;
+  border-radius: admin.$admin-radius-md;
+  background: rgba(155, 59, 59, 0.08);
+  color: #7b2b2b;
+  font-size: 0.84rem;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

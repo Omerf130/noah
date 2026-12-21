@@ -14,16 +14,14 @@
 @media (min-width: admin.$admin-sidebar-breakpoint) {
   .sidebar:not(.drawerVariant) {
     display: flex;
-    position: sticky;
+    position: fixed;
     top: admin.$admin-topbar-height;
-    align-self: flex-start;
-    max-height: calc(100dvh - admin.$admin-topbar-height);
-
-    @supports not (height: 100dvh) {
-      max-height: calc(100vh - admin.$admin-topbar-height);
-    }
-
-    overflow: hidden;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    z-index: 20;
+    height: auto;
+    max-height: none;
   }
 }
 

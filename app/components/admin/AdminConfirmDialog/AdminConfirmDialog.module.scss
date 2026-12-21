@@ -1,0 +1,47 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: admin.$admin-z-drawer-overlay;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: admin.$admin-space-4;
+  border: 0;
+  margin: 0;
+  max-width: none;
+  width: auto;
+  height: auto;
+  background: rgba(52, 24, 71, 0.45);
+}
+
+.panel {
+  width: min(100%, 28rem);
+  padding: admin.$admin-space-4;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-lg;
+  background: #fffdfb;
+  box-shadow: admin.$admin-shadow-card;
+}
+
+.title {
+  margin: 0 0 admin.$admin-space-2;
+  color: admin.$admin-color-deep;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.description {
+  margin: 0 0 admin.$admin-space-4;
+  color: admin.$admin-color-text-muted;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: admin.$admin-space-2;
+}

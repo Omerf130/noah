@@ -1,0 +1,152 @@
+@use '../../../../../styles/admin/tokens' as admin;
+
+.wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 10px 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 2px;
+  }
+}
+
+.triggerActive {
+  background: rgba(61, 139, 95, 0.14);
+  color: #2f7354;
+}
+
+.triggerPaused {
+  background: rgba(201, 155, 57, 0.18);
+  color: #8a6420;
+}
+
+.triggerCompleted {
+  background: rgba(148, 85, 175, 0.12);
+  color: admin.$admin-color-deep;
+}
+
+.triggerArchived {
+  background: rgba(81, 34, 103, 0.08);
+  color: admin.$admin-color-text-muted;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dotActive {
+  background: #3d8b5f;
+}
+
+.dotPaused {
+  background: #c99b39;
+}
+
+.dotCompleted {
+  background: #9455af;
+}
+
+.dotArchived {
+  background: #9a87a4;
+}
+
+.label {
+  line-height: 1.2;
+}
+
+.chevron {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  color: currentColor;
+  opacity: 0.75;
+  font-size: 0.62rem;
+}
+
+.menuPortal {
+  position: fixed;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: admin.$admin-shadow-md;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: right;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: rgba(248, 242, 252, 0.95);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.85;
+  }
+}
+
+.optionSelected {
+  background: rgba(148, 85, 175, 0.08);
+}
+
+.check {
+  margin-inline-start: auto;
+  color: admin.$admin-color-deep;
+  font-size: 0.75rem;
+}
+
+.feedback {
+  margin: 4px 0 0;
+  color: #8a3030;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.tableCell {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,85 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  gap: admin.$admin-space-2;
+  min-height: 38px;
+  padding: 0 admin.$admin-space-3;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.primary {
+  background: #512267;
+  color: #fff;
+  border-color: #512267;
+
+  &:hover:not(:disabled) {
+    background: #452056;
+  }
+}
+
+.secondary {
+  background: #fff;
+  color: admin.$admin-color-deep;
+  border-color: admin.$admin-color-border;
+}
+
+.outline {
+  background: transparent;
+  color: admin.$admin-color-deep;
+  border-color: admin.$admin-color-border;
+}
+
+.ghost {
+  background: transparent;
+  color: admin.$admin-color-deep;
+  border-color: transparent;
+
+  &:hover:not(:disabled) {
+    background: rgba(81, 34, 103, 0.06);
+  }
+}
+
+.destructive {
+  background: #8f3d3d;
+  color: #fff;
+  border-color: #8f3d3d;
+}
+
+.iconOnly {
+  min-width: 38px;
+  padding: 0;
+}
+
+.fullWidthMobile {
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}

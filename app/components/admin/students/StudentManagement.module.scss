@@ -1,0 +1,622 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page {
+  width: 100%;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: admin.$admin-space-3;
+  margin-bottom: admin.$admin-space-4;
+  padding: admin.$admin-space-3 admin.$admin-space-4;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-lg;
+  background: admin.$admin-gradient-banner;
+  box-shadow: admin.$admin-shadow-card;
+  overflow: hidden;
+}
+
+.headerDecor {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 42%;
+  height: 100%;
+  background: radial-gradient(120% 90% at 0% 100%, rgba(217, 184, 235, 0.42), transparent 68%);
+  pointer-events: none;
+}
+
+.headerMain {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: admin.$admin-space-3;
+  min-width: 0;
+}
+
+.headerIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: admin.$admin-color-icon-purple-bg;
+  color: admin.$admin-color-icon-purple-fg;
+}
+
+.headerCopy {
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: admin.$admin-color-deep;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: admin.$admin-space-1 0 0;
+  color: admin.$admin-color-text-muted;
+  font-size: 0.86rem;
+}
+
+.primaryAction {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: admin.$admin-space-2;
+  padding: admin.$admin-space-2 admin.$admin-space-4;
+  border: none;
+  border-radius: admin.$admin-radius-pill;
+  background: admin.$admin-gradient-active;
+  color: admin.$admin-color-text-on-active;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 2px;
+  }
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: admin.$admin-space-3;
+  margin-bottom: admin.$admin-space-4;
+}
+
+.metricCard {
+  display: flex;
+  flex-direction: column;
+  gap: admin.$admin-space-2;
+  min-height: 100px;
+  padding: admin.$admin-space-3;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-lg;
+  background: admin.$admin-color-card-surface;
+  box-shadow: admin.$admin-shadow-card;
+}
+
+.metricHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: admin.$admin-space-2;
+}
+
+.metricLabel {
+  color: admin.$admin-color-text-muted;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.metricIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.metricIconPurple {
+  background: admin.$admin-color-icon-purple-bg;
+  color: admin.$admin-color-icon-purple-fg;
+}
+
+.metricIconGreen {
+  background: rgba(61, 139, 95, 0.16);
+  color: #2f7354;
+}
+
+.metricIconGold {
+  background: admin.$admin-color-gold-soft-strong;
+  color: admin.$admin-color-icon-gold-fg;
+}
+
+.metricIconMentoring {
+  background: rgba(148, 85, 175, 0.16);
+  color: #7a3f95;
+}
+
+.metricValue {
+  margin: 0;
+  color: admin.$admin-color-deep;
+  font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.metricsError,
+.dataError {
+  margin-bottom: admin.$admin-space-4;
+  padding: admin.$admin-space-3 admin.$admin-space-4;
+  border: 1px solid rgba(176, 64, 64, 0.2);
+  border-radius: admin.$admin-radius-md;
+  background: rgba(255, 244, 244, 0.9);
+  color: #7a3030;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.panel {
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-lg;
+  background: admin.$admin-color-card-surface;
+  box-shadow: admin.$admin-shadow-card;
+  overflow: hidden;
+}
+
+.filters {
+  padding: admin.$admin-space-3 admin.$admin-space-4;
+  border-bottom: 1px solid admin.$admin-color-border-soft;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.filtersShell {
+  display: flex;
+  flex-direction: column;
+  gap: admin.$admin-space-3;
+}
+
+.searchRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: admin.$admin-space-3;
+}
+
+.searchRow .field {
+  flex: 1 1 220px;
+}
+
+.searchActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: admin.$admin-space-2;
+}
+
+.filterToggle {
+  position: relative;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: admin.$admin-space-1;
+  min-height: 38px;
+  padding: 0 admin.$admin-space-3;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-md;
+  background: #fff;
+  color: admin.$admin-color-deep;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filterToggleActive {
+  border-color: rgba(148, 85, 175, 0.45);
+  background: rgba(248, 242, 252, 0.9);
+}
+
+.filterToggleDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: admin.$admin-color-gold;
+}
+
+.filtersGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: admin.$admin-space-2;
+  align-items: end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: admin.$admin-space-1;
+}
+
+.label {
+  color: admin.$admin-color-text-muted;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.input,
+.select {
+  width: 100%;
+  min-height: 38px;
+  padding: admin.$admin-space-2 admin.$admin-space-3;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-md;
+  background: #fffdfb;
+  color: admin.$admin-color-text;
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+.filterActions {
+  display: flex;
+  gap: admin.$admin-space-2;
+}
+
+.button,
+.buttonSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 admin.$admin-space-3;
+  border-radius: admin.$admin-radius-md;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button {
+  border: none;
+  background: admin.$admin-gradient-active;
+  color: admin.$admin-color-text-on-active;
+}
+
+.buttonSecondary {
+  border: 1px solid admin.$admin-color-border;
+  background: #fff;
+  color: admin.$admin-color-deep;
+}
+
+.summary {
+  padding: admin.$admin-space-2 admin.$admin-space-4;
+  border-bottom: 1px solid admin.$admin-color-border-soft;
+  color: admin.$admin-color-text-muted;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.tableWrap {
+  display: block;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: admin.$admin-space-2 admin.$admin-space-3;
+  border-bottom: 1px solid admin.$admin-color-border-soft;
+  text-align: right;
+  vertical-align: middle;
+}
+
+.table th {
+  color: admin.$admin-color-text-muted;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(248, 242, 252, 0.65);
+}
+
+.studentCell {
+  display: flex;
+  align-items: center;
+  gap: admin.$admin-space-2;
+  min-width: 180px;
+}
+
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: admin.$admin-color-lavender;
+  color: admin.$admin-color-deep;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.studentName {
+  display: block;
+  color: admin.$admin-color-deep;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.studentMeta {
+  display: block;
+  color: admin.$admin-color-text-muted;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: admin.$admin-space-1;
+}
+
+.badge {
+  display: inline-flex;
+  padding: 2px admin.$admin-space-2;
+  border-radius: admin.$admin-radius-pill;
+  background: admin.$admin-color-lavender;
+  color: admin.$admin-color-deep;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.badgeMentoring {
+  background: rgba(148, 85, 175, 0.14);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px admin.$admin-space-2;
+  border-radius: admin.$admin-radius-pill;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.statusActive {
+  background: rgba(61, 139, 95, 0.12);
+  color: #2f7354;
+
+  .statusDot {
+    background: #3d8b5f;
+  }
+}
+
+.statusPaused {
+  background: rgba(201, 155, 57, 0.16);
+  color: #8a6420;
+
+  .statusDot {
+    background: #c99b39;
+  }
+}
+
+.statusNeutral {
+  background: rgba(81, 34, 103, 0.08);
+  color: admin.$admin-color-text-muted;
+
+  .statusDot {
+    background: #9a87a4;
+  }
+}
+
+.rowActionLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid admin.$admin-color-border-soft;
+  border-radius: admin.$admin-radius-sm;
+  background: #fff;
+  color: admin.$admin-color-deep;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.mobileList {
+  display: none;
+  padding: admin.$admin-space-3;
+  gap: admin.$admin-space-2;
+}
+
+.mobileCard {
+  padding: admin.$admin-space-3;
+  border: 1px solid admin.$admin-color-border-soft;
+  border-radius: admin.$admin-radius-md;
+  background: #fff;
+}
+
+.mobileCardHeader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: admin.$admin-space-2;
+  margin-bottom: admin.$admin-space-2;
+}
+
+.mobileMeta {
+  margin-top: admin.$admin-space-2;
+  color: admin.$admin-color-text-muted;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.empty {
+  padding: admin.$admin-space-6 admin.$admin-space-4;
+  text-align: center;
+  color: admin.$admin-color-text-muted;
+
+  h2 {
+    margin: 0 0 admin.$admin-space-2;
+    color: admin.$admin-color-deep;
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: admin.$admin-space-3;
+  padding: admin.$admin-space-3 admin.$admin-space-4;
+  border-top: 1px solid admin.$admin-color-border-soft;
+}
+
+.paginationLinks {
+  display: flex;
+  gap: admin.$admin-space-1;
+}
+
+.pageLink,
+.pageLinkActive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 admin.$admin-space-2;
+  border-radius: admin.$admin-radius-sm;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pageLink {
+  border: 1px solid admin.$admin-color-border;
+  background: #fff;
+  color: admin.$admin-color-deep;
+}
+
+.pageLinkActive {
+  border: 1px solid transparent;
+  background: admin.$admin-gradient-active;
+  color: admin.$admin-color-text-on-active;
+}
+
+@media (max-width: 1100px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filtersGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primaryAction {
+    align-self: flex-start;
+  }
+
+  .filterToggle {
+    display: inline-flex;
+  }
+
+  .filtersGrid {
+    display: none;
+    grid-template-columns: 1fr;
+  }
+
+  .filtersGridOpen {
+    display: grid;
+  }
+
+  .tableWrap {
+    display: none;
+  }
+
+  .mobileList {
+    display: grid;
+  }
+}
+
+.rowLink {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover .studentName {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 2px;
+    border-radius: admin.$admin-radius-sm;
+  }
+}
+
+.statusCell {
+  position: relative;
+  z-index: 2;
+}
+
+.mobileStatus {
+  position: relative;
+  z-index: 2;
+}
+
+.mobileCardLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 2px;
+  }
+}

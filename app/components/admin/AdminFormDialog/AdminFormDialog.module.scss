@@ -1,0 +1,81 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.backdrop,
+.backdropFallback {
+  position: fixed;
+  inset: 0;
+  z-index: admin.$admin-z-drawer-overlay;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: admin.$admin-space-4;
+  border: 0;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  width: auto;
+  height: auto;
+  background: rgba(52, 24, 71, 0.45);
+}
+
+.panel {
+  width: min(100%, 40rem);
+  max-height: min(88vh, 780px);
+  overflow: auto;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-lg;
+  background: #fffdfb;
+  box-shadow: admin.$admin-shadow-card;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  gap: admin.$admin-space-1;
+  padding: admin.$admin-space-4 admin.$admin-space-4 admin.$admin-space-3;
+  border-bottom: 1px solid admin.$admin-color-border-soft;
+  background: linear-gradient(180deg, rgba(248, 242, 252, 0.95), #fffdfb);
+}
+
+.title {
+  margin: 0;
+  padding-inline-end: 2rem;
+  color: admin.$admin-color-deep;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.description {
+  margin: 0;
+  color: admin.$admin-color-text-muted;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.closeButton {
+  position: absolute;
+  top: admin.$admin-space-3;
+  left: admin.$admin-space-3;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid admin.$admin-color-border-soft;
+  border-radius: admin.$admin-radius-sm;
+  background: #fff;
+  color: admin.$admin-color-deep;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 2px;
+  }
+}
+
+.body {
+  padding: admin.$admin-space-4;
+}

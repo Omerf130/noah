@@ -41,7 +41,7 @@ export const adminShellNavGroups: AdminNavGroup[] = [
     id: 'learning',
     label: 'ניהול לימודים',
     items: [
-      { id: 'students', label: 'סטודנטים', disabled: true, icon: 'users' },
+      { id: 'students', label: 'סטודנטים', href: '/admin/students', icon: 'users' },
       { id: 'private-lessons', label: 'שיעורים פרטיים', disabled: true, icon: 'graduationCap' },
       { id: 'personal-guidance', label: 'ליווי אישי', disabled: true, icon: 'heart' },
       { id: 'courses', label: 'קורסים דיגיטליים', href: '/admin/courses', icon: 'playSquare' },
