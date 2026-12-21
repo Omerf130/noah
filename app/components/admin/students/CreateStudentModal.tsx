@@ -13,29 +13,57 @@ import StudentFormFields from './StudentFormFields'
 import formStyles from './StudentForm.module.scss'
 import styles from './StudentManagement.module.scss'
 
-function CreateStudentModalInner() {
+type CreateStudentModalProps = {
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+  showTrigger?: boolean
+}
+
+function CreateStudentModalInner({
+  open: controlledOpen,
+  onOpenChange,
+  showTrigger = true,
+}: CreateStudentModalProps) {
   const router = useRouter()
-  const [open, setOpen] = useState(false)
+  const [internalOpen, setInternalOpen] = useState(false)
+  const isControlled = controlledOpen !== undefined
+  const open = isControlled ? controlledOpen : internalOpen
+
+  const setOpen = (next: boolean) => {
+    if (!isControlled) {
+      setInternalOpen(next)
+    }
+    onOpenChange?.(next)
+  }
+
   const [state, formAction, isPending] = useActionState(
     createStudentAction,
     initialCreateStudentActionState,
   )
 
   useEffect(() => {
-    if (state.status === 'success') {
-      setOpen(false)
-      router.refresh()
+    if (state.status !== 'success') {
+      return
     }
-  }, [state.status, router])
+
+    if (!isControlled) {
+      setInternalOpen(false)
+    }
+
+    onOpenChange?.(false)
+    router.refresh()
+  }, [state.status, router, isControlled, onOpenChange])
 
   const showDuplicateConfirmation = state.status === 'duplicate_confirmation'
 
   return (
     <>
-      <button type="button" className={styles.primaryAction} onClick={() => setOpen(true)}>
-        <AdminDashboardIcon name="userPlus" size={18} />
-        סטודנט חדש
-      </button>
+      {showTrigger ? (
+        <button type="button" className={styles.primaryAction} onClick={() => setOpen(true)}>
+          <AdminDashboardIcon name="userPlus" size={18} />
+          סטודנט חדש
+        </button>
+      ) : null}
 
       <AdminFormDialog
         open={open}
@@ -93,10 +121,10 @@ function CreateStudentModalInner() {
   )
 }
 
-export default function CreateStudentModal() {
+export default function CreateStudentModal(props: CreateStudentModalProps = {}) {
   return (
     <ClientMount>
-      <CreateStudentModalInner />
+      <CreateStudentModalInner {...props} />
     </ClientMount>
   )
 }

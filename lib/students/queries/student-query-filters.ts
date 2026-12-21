@@ -30,13 +30,29 @@ export function buildManagedStudentListFilter(
   }
 
   if (params.q) {
-    const pattern = escapeRegex(params.q.trim())
-    filter.$or = [
-      { firstName: { $regex: pattern, $options: 'i' } },
-      { lastName: { $regex: pattern, $options: 'i' } },
-      { email: { $regex: pattern, $options: 'i' } },
-      { phone: { $regex: pattern, $options: 'i' } },
-    ]
+    const tokens = params.q.trim().split(/\s+/).filter(Boolean)
+
+    if (tokens.length === 1) {
+      const pattern = escapeRegex(tokens[0])
+      filter.$or = [
+        { firstName: { $regex: pattern, $options: 'i' } },
+        { lastName: { $regex: pattern, $options: 'i' } },
+        { email: { $regex: pattern, $options: 'i' } },
+        { phone: { $regex: pattern, $options: 'i' } },
+      ]
+    } else if (tokens.length > 1) {
+      filter.$and = tokens.map((token) => {
+        const pattern = escapeRegex(token)
+        return {
+          $or: [
+            { firstName: { $regex: pattern, $options: 'i' } },
+            { lastName: { $regex: pattern, $options: 'i' } },
+            { email: { $regex: pattern, $options: 'i' } },
+            { phone: { $regex: pattern, $options: 'i' } },
+          ],
+        }
+      })
+    }
   }
 
   return filter

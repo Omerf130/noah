@@ -3,6 +3,7 @@ import type { AdminNavIconName } from '../admin-shell/navigation'
 export type AdminDashboardOnlyIconName =
   | 'chartLine'
   | 'bolt'
+  | 'bell'
   | 'calendarPlus'
   | 'userPlus'
   | 'bagPlus'

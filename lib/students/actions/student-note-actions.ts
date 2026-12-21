@@ -1,6 +1,6 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
+import { revalidateManagedStudentAdminPaths } from '../revalidate-managed-student-paths'
 import { requireAdminRole } from '../../auth/authorization'
 import { getCurrentUser } from '../../auth/current-user'
 import { StudentNoteNotFoundError, StudentNotFoundError } from '../errors'
@@ -39,7 +39,7 @@ export async function createStudentNoteAction(
 
   try {
     await createStudentNote(parsedStudentId.studentId, parsed.data, user.id)
-    revalidatePath(`/admin/students/${parsedStudentId.studentId}`)
+    revalidateManagedStudentAdminPaths(parsedStudentId.studentId)
     return { status: 'success' }
   } catch (error) {
     if (error instanceof StudentNotFoundError) {
@@ -74,7 +74,7 @@ export async function updateStudentNoteAction(
 
   try {
     await updateStudentNote(parsedNoteId.data, parsedStudentId.studentId, parsed.data)
-    revalidatePath(`/admin/students/${parsedStudentId.studentId}`)
+    revalidateManagedStudentAdminPaths(parsedStudentId.studentId)
     return { status: 'success' }
   } catch (error) {
     if (error instanceof StudentNoteNotFoundError) {
@@ -102,7 +102,7 @@ export async function deleteStudentNoteAction(
 
   try {
     await deleteStudentNote(parsedNoteId.data, parsedStudentId.studentId)
-    revalidatePath(`/admin/students/${parsedStudentId.studentId}`)
+    revalidateManagedStudentAdminPaths(parsedStudentId.studentId)
     return { status: 'success' }
   } catch (error) {
     if (error instanceof StudentNoteNotFoundError) {

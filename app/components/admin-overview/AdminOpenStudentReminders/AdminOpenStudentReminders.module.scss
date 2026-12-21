@@ -1,0 +1,158 @@
+@use '../../../../styles/admin/tokens' as admin;
+
+.section {
+  margin-bottom: admin.$admin-space-4;
+  padding: admin.$admin-space-3 admin.$admin-space-4;
+  border: 1px solid admin.$admin-color-border;
+  border-radius: admin.$admin-radius-lg;
+  background: admin.$admin-color-card-surface;
+  box-shadow: admin.$admin-shadow-card;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: admin.$admin-space-2;
+  margin-bottom: admin.$admin-space-2;
+}
+
+.bell {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(148, 85, 175, 0.12);
+  color: admin.$admin-color-deep;
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  color: admin.$admin-color-deep;
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.manageLink {
+  color: admin.$admin-color-deep;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 2px;
+    border-radius: admin.$admin-radius-sm;
+  }
+}
+
+.empty,
+.unavailable {
+  margin: 0;
+  padding: admin.$admin-space-1 0;
+  color: admin.$admin-color-text-muted;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.unavailable {
+  color: #7a3030;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid admin.$admin-color-border-soft;
+  border-radius: admin.$admin-radius-md;
+  background: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background: rgba(248, 242, 252, 0.95);
+    border-color: rgba(148, 85, 175, 0.22);
+  }
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 2px;
+  }
+}
+
+.itemTitle {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: admin.$admin-color-deep;
+  line-height: 1.3;
+}
+
+.itemMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: admin.$admin-color-text-muted;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.timingBadge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.timing_overdue {
+  border-inline-start: 3px solid #b84a4a;
+
+  .timingBadge {
+    background: rgba(184, 74, 74, 0.12);
+    color: #8a3030;
+  }
+}
+
+.timing_today {
+  border-inline-start: 3px solid admin.$admin-color-icon-gold-fg;
+
+  .timingBadge {
+    background: admin.$admin-color-gold-soft-strong;
+    color: admin.$admin-color-icon-gold-fg;
+  }
+}
+
+.timing_upcoming {
+  border-inline-start: 3px solid rgba(148, 85, 175, 0.55);
+
+  .timingBadge {
+    background: rgba(148, 85, 175, 0.1);
+    color: admin.$admin-color-deep;
+  }
+}
+
+@media (max-width: 520px) {
+  .section {
+    padding: admin.$admin-space-3;
+  }
+
+  .manageLink {
+    display: none;
+  }
+}

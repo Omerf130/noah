@@ -1,6 +1,6 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
+import { revalidateManagedStudentAdminPaths } from '../revalidate-managed-student-paths'
 import { requireAdminRole } from '../../auth/authorization'
 import { getCurrentUser } from '../../auth/current-user'
 import { StudentNotFoundError } from '../errors'
@@ -25,8 +25,7 @@ export async function archiveStudentAction(studentId: string): Promise<ArchiveSt
 
   try {
     await archiveManagedStudent(parsedId.studentId)
-    revalidatePath('/admin/students')
-    revalidatePath(`/admin/students/${parsedId.studentId}`)
+    revalidateManagedStudentAdminPaths(parsedId.studentId)
     return { status: 'success' }
   } catch (error) {
     if (error instanceof StudentNotFoundError) {

@@ -9,7 +9,7 @@ export type QuickActionDefinition = {
 
 export const overviewQuickActions: QuickActionDefinition[] = [
   { id: 'add-lesson', label: 'הוספת שיעור', icon: 'calendarPlus', enabled: false },
-  { id: 'new-student', label: 'סטודנט חדש', icon: 'userPlus', enabled: false },
+  { id: 'new-student', label: 'סטודנט חדש', icon: 'userPlus', enabled: true },
   { id: 'new-order', label: 'הזמנה חדשה', icon: 'bagPlus', enabled: false },
   { id: 'edit-content', label: 'עריכת תוכן באתר', icon: 'editSite', enabled: false },
 ]

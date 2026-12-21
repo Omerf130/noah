@@ -1,6 +1,6 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
+import { revalidateManagedStudentAdminPaths } from '../revalidate-managed-student-paths'
 import { requireAdminRole } from '../../auth/authorization'
 import { getCurrentUser } from '../../auth/current-user'
 import { StudentNotFoundError, StudentReminderNotFoundError } from '../errors'
@@ -41,7 +41,7 @@ export async function createStudentReminderAction(
 
   try {
     await createStudentReminder(parsedStudentId.studentId, parsed.data)
-    revalidatePath(`/admin/students/${parsedStudentId.studentId}`)
+    revalidateManagedStudentAdminPaths(parsedStudentId.studentId)
     return { status: 'success' }
   } catch (error) {
     if (error instanceof StudentNotFoundError) {
@@ -76,7 +76,7 @@ export async function updateStudentReminderAction(
 
   try {
     await updateStudentReminder(parsedReminderId.data, parsedStudentId.studentId, parsed.data)
-    revalidatePath(`/admin/students/${parsedStudentId.studentId}`)
+    revalidateManagedStudentAdminPaths(parsedStudentId.studentId)
     return { status: 'success' }
   } catch (error) {
     if (error instanceof StudentReminderNotFoundError) {
@@ -104,7 +104,7 @@ export async function completeStudentReminderAction(
 
   try {
     await completeStudentReminder(parsedReminderId.data, parsedStudentId.studentId)
-    revalidatePath(`/admin/students/${parsedStudentId.studentId}`)
+    revalidateManagedStudentAdminPaths(parsedStudentId.studentId)
     return { status: 'success' }
   } catch (error) {
     if (error instanceof StudentReminderNotFoundError) {
@@ -132,7 +132,7 @@ export async function reopenStudentReminderAction(
 
   try {
     await reopenStudentReminder(parsedReminderId.data, parsedStudentId.studentId)
-    revalidatePath(`/admin/students/${parsedStudentId.studentId}`)
+    revalidateManagedStudentAdminPaths(parsedStudentId.studentId)
     return { status: 'success' }
   } catch (error) {
     if (error instanceof StudentReminderNotFoundError) {
@@ -160,7 +160,7 @@ export async function deleteStudentReminderAction(
 
   try {
     await deleteStudentReminder(parsedReminderId.data, parsedStudentId.studentId)
-    revalidatePath(`/admin/students/${parsedStudentId.studentId}`)
+    revalidateManagedStudentAdminPaths(parsedStudentId.studentId)
     return { status: 'success' }
   } catch (error) {
     if (error instanceof StudentReminderNotFoundError) {

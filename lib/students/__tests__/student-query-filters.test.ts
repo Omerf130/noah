@@ -16,6 +16,36 @@ describe('managed student list filters', () => {
     })
   })
 
+  it('requires every whitespace-separated search token to match', () => {
+    expect(
+      buildManagedStudentListFilter({
+        sort: 'joined-desc',
+        page: 1,
+        q: 'נועה לוי',
+      }),
+    ).toEqual({
+      status: { $ne: 'archived' },
+      $and: [
+        {
+          $or: [
+            { firstName: { $regex: 'נועה', $options: 'i' } },
+            { lastName: { $regex: 'נועה', $options: 'i' } },
+            { email: { $regex: 'נועה', $options: 'i' } },
+            { phone: { $regex: 'נועה', $options: 'i' } },
+          ],
+        },
+        {
+          $or: [
+            { firstName: { $regex: 'לוי', $options: 'i' } },
+            { lastName: { $regex: 'לוי', $options: 'i' } },
+            { email: { $regex: 'לוי', $options: 'i' } },
+            { phone: { $regex: 'לוי', $options: 'i' } },
+          ],
+        },
+      ],
+    })
+  })
+
   it('combines service, institution, and search filters', () => {
     expect(
       buildManagedStudentListFilter({

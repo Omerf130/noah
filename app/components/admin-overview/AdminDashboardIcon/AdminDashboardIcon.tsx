@@ -42,6 +42,12 @@ const dashboardOnlyIcons: Record<AdminDashboardOnlyIconName, ReactElement> = {
       d="M13 2 4 14h7l-1 8 10-14h-7l0-6z"
     />
   ),
+  bell: (
+    <path
+      fill="currentColor"
+      d="M12 2a5 5 0 0 0-5 5v2.1c0 .9-.3 1.8-.9 2.5L5 13.5V15h14v-1.5l-1.1-1.9c-.6-.7-.9-1.6-.9-2.5V7a5 5 0 0 0-5-5zm-2 16a2 2 0 0 0 4 0h-4z"
+    />
+  ),
   calendarPlus: (
     <path
       fill="currentColor"

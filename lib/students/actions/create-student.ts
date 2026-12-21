@@ -1,6 +1,6 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
+import { revalidateManagedStudentAdminPaths } from '../revalidate-managed-student-paths'
 import { requireAdminRole } from '../../auth/authorization'
 import { getCurrentUser } from '../../auth/current-user'
 import { StudentUserLinkError } from '../errors'
@@ -59,7 +59,7 @@ export async function createStudentAction(
 
   try {
     const studentId = await createManagedStudent(parsed.data)
-    revalidatePath('/admin/students')
+    revalidateManagedStudentAdminPaths()
 
     return {
       status: 'success',

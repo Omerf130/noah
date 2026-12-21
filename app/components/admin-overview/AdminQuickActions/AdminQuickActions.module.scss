@@ -77,6 +77,21 @@
   background: linear-gradient(180deg, #fffdfb 0%, #faf6f2 100%);
 }
 
+.tileEnabled {
+  color: admin.$admin-color-deep;
+  cursor: pointer;
+
+  &:hover {
+    border-color: rgba(148, 85, 175, 0.28);
+    background: linear-gradient(180deg, #ffffff 0%, rgba(248, 242, 252, 0.95) 100%);
+  }
+
+  &:focus-visible {
+    outline: 2px solid admin.$admin-color-focus;
+    outline-offset: 2px;
+  }
+}
+
 .tileLabel {
   flex: 1;
   min-width: 0;

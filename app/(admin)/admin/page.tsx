@@ -1,5 +1,7 @@
 import AdminOverview from '../../components/admin-overview/AdminOverview/AdminOverview'
+import { loadOverviewMetricsForAdmin } from '../../../lib/admin-dashboard/load-overview-metrics'
 import { requireAdmin } from '../../../lib/auth/current-user'
+import { listDashboardOpenStudentReminders } from '../../../lib/students/queries/admin-dashboard-open-reminders-query'
 import { buildPageMetadata } from '../../../lib/seo'
 
 export const runtime = 'nodejs'
@@ -14,5 +16,8 @@ export const metadata = buildPageMetadata({
 export default async function AdminPage() {
   const user = await requireAdmin({ returnTo: '/admin' })
 
-  return <AdminOverview user={user} />
+  const { metrics } = await loadOverviewMetricsForAdmin()
+  const reminders = await listDashboardOpenStudentReminders()
+
+  return <AdminOverview user={user} metrics={metrics} reminders={reminders} />
 }

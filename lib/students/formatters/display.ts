@@ -63,6 +63,36 @@ export function getAdminStudentProfileTabLabel(tab: string): string {
 
 export type ReminderTimingState = 'completed' | 'overdue' | 'upcoming'
 
+export type PendingReminderTimingState = 'overdue' | 'today' | 'upcoming'
+
+function formatJerusalemDateKey(date: Date): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Jerusalem',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(date)
+}
+
+/** Calendar-day timing for pending reminders (Asia/Jerusalem). */
+export function getPendingStudentReminderTimingState(
+  dueDateIso: string,
+  now = new Date(),
+): PendingReminderTimingState {
+  const dueKey = formatJerusalemDateKey(new Date(dueDateIso))
+  const nowKey = formatJerusalemDateKey(now)
+
+  if (dueKey < nowKey) {
+    return 'overdue'
+  }
+
+  if (dueKey === nowKey) {
+    return 'today'
+  }
+
+  return 'upcoming'
+}
+
 export function getStudentReminderTimingState(
   status: string,
   dueDateIso: string,

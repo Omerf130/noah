@@ -3,6 +3,7 @@ import type { AdminDashboardIconName } from './icons'
 export type MetricAvailability =
   | { status: 'unavailable' }
   | { status: 'available'; displayValue: string }
+  | { status: 'error' }
 
 export type OverviewMetricDefinition = {
   id: string
@@ -10,6 +11,7 @@ export type OverviewMetricDefinition = {
   icon: AdminDashboardIconName
   tone: 'purple' | 'gold'
   value: MetricAvailability
+  href?: string
 }
 
 export const UNAVAILABLE_METRIC_DISPLAY = '—'
@@ -46,7 +48,7 @@ export const overviewMetrics: OverviewMetricDefinition[] = [
 ]
 
 export function formatMetricValue(metric: MetricAvailability): string {
-  if (metric.status === 'unavailable') {
+  if (metric.status === 'unavailable' || metric.status === 'error') {
     return UNAVAILABLE_METRIC_DISPLAY
   }
 
